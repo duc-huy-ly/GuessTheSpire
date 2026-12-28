@@ -102,8 +102,8 @@ Keep v1 focused and shippable. Defer the following until Mode 1 is complete:
 
 | Layer | Choice | Notes |
 | --- | --- | --- |
-| **Framework** | **Angular 21+** | Standalone components, Signals-based reactivity, built-in control flow (`@if`, `@for`, `@switch`), strict TypeScript. |
-| **Styling** | **Plain modern CSS or SCSS** | Use CSS custom properties (tokens) for theming and responsive layout. Keep UI library dependencies minimal to practice CSS fundamentals. |
+| **Framework** | **Angular 26** | Standalone components, Signals-based reactivity, built-in control flow (`@if`, `@for`, `@switch`), strict TypeScript. |
+| **Styling** | **Tailwindv4** |  |
 | **Testing** | **Angular CLI unit test runner (`ng test`)** | Vitest in Angular 21. Focus first on thorough unit tests for the pure TypeScript game engine. |
 | **Data Pipeline** | **Node.js / TypeScript sync script** | Runs at dev/build time to fetch, filter, normalize, and write static JSON + portrait assets. |
 | **Hosting** | **Static SPA (`ng build`)** | Deployable to GitHub Pages, Cloudflare Pages, Netlify, or Vercel. Zero runtime backend needed. |
