@@ -1,0 +1,13 @@
+@apiKey = {{$dotenv SPIRE_CODEX_API_KEY}}
+
+### GET /cards bash
+GET https://spire-codex.com/api/cards?search=bash&lang=eng
+X-API-Key: {{apiKey}}
+
+### GET /cards strike
+GET https://spire-codex.com/api/cards?search=strike&lang=eng
+X-API-Key: {{apiKey}}
+
+### GET /cards 1 cost
+GET https://spire-codex.com/api/cards?cost=1&lang=eng
+X-API-Key: {{apiKey}}
