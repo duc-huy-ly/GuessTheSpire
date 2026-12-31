@@ -1,12 +1,14 @@
 {
   "name": "guess-the-spire",
   "version": "0.0.0",
+  "type": "module",
   "scripts": {
     "ng": "ng",
     "start": "ng serve",
     "build": "ng build",
     "watch": "ng build --watch --configuration development",
-    "test": "ng test"
+    "test": "ng test",
+    "sync-cards": "node scripts/sync-cards.ts"
   },
   "private": true,
   "packageManager": "npm@12.2.3",
@@ -17,7 +19,6 @@
     "@angular/forms": "^22.3.0",
     "@angular/platform-browser": "^22.3.0",
     "@angular/router": "^22.3.0",
-    "dotenv": "^18.0.10",
     "rxjs": "~7.8.0",
     "tslib": "^2.3.0"
   },
@@ -32,7 +33,8 @@
     "prettier": "^3.8.1",
     "tailwindcss": "^4.1.12",
     "typescript": "~6.0.2",
-    "vitest": "^5.0.0"
+    "vitest": "^5.0.0",
+    "dotenv": "^18.0.10"
   },
   "allowScripts": {
     "esbuild@0.28.2": true
