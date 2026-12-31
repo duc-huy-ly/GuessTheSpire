@@ -1,3 +1,133 @@
-/* You can add global styles to this file, and also import other style files */
-
 @import 'tailwindcss';
+
+@theme {
+  --font-display: 'Cinzel', Georgia, Cambria, serif;
+  --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+
+  --color-obsidian: #090b11;
+  --color-slate-deep: #121622;
+  --color-slate-raised: #181f30;
+  --color-slate-hover: #212a40;
+  --color-slate-line: #2d3752;
+
+  --color-gold-300: #f4d78b;
+  --color-gold-400: #efc86d;
+  --color-gold-500: #d8a84a;
+  --color-gold-600: #b2842f;
+  --color-gold-800: #4c3917;
+
+  --color-parchment: #f3ede0;
+  --color-mist: #a6b0c4;
+
+  --color-win-bg: #112a22;
+  --color-win-border: #2f8b67;
+  --color-win-text: #86e6be;
+
+  --color-loss-bg: #2f1419;
+  --color-loss-border: #9f3a47;
+  --color-loss-text: #f9a8b2;
+}
+
+@layer base {
+  html {
+    background-color: var(--color-obsidian);
+    color: var(--color-parchment);
+    font-family: var(--font-sans);
+    color-scheme: dark;
+  }
+
+  body {
+    min-height: 100dvh;
+    background-color: var(--color-obsidian);
+    background-image:
+      radial-gradient(ellipse 70% 42% at 50% -10%, rgb(216 168 74 / 0.14), transparent 72%),
+      radial-gradient(circle at 82% 88%, rgb(46 61 102 / 0.18), transparent 48%),
+      radial-gradient(circle at 12% 72%, rgb(133 48 56 / 0.12), transparent 44%);
+    color: var(--color-parchment);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-gold-400);
+    outline-offset: 2px;
+  }
+}
+
+.brass-frame {
+  position: relative;
+  border: 1px solid rgb(216 168 74 / 0.55);
+  box-shadow:
+    inset 0 0 0 1px rgb(243 237 224 / 0.08),
+    0 24px 60px -20px rgb(0 0 0 / 0.8),
+    0 0 42px -18px rgb(216 168 74 / 0.25);
+}
+
+.spire-panel {
+  border: 1px solid var(--color-slate-line);
+  background-color: rgb(18 22 34 / 0.9);
+  box-shadow: 0 18px 40px -24px rgb(0 0 0 / 0.75);
+}
+
+.character-pill-ironclad {
+  background-color: rgb(148 45 45 / 0.28);
+  border-color: rgb(224 102 102 / 0.55);
+  color: #ffc1c1;
+}
+
+.character-pill-silent {
+  background-color: rgb(42 117 75 / 0.28);
+  border-color: rgb(104 205 144 / 0.55);
+  color: #b7f2cd;
+}
+
+.character-pill-defect {
+  background-color: rgb(37 99 156 / 0.28);
+  border-color: rgb(103 185 247 / 0.55);
+  color: #bce3ff;
+}
+
+.character-pill-necrobinder {
+  background-color: rgb(118 55 128 / 0.3);
+  border-color: rgb(206 130 218 / 0.55);
+  color: #f0c9f7;
+}
+
+.character-pill-regent {
+  background-color: rgb(158 112 28 / 0.28);
+  border-color: rgb(239 200 109 / 0.55);
+  color: #fae3a7;
+}
+
+.character-pill-colorless {
+  background-color: rgb(74 84 104 / 0.34);
+  border-color: rgb(166 176 196 / 0.5);
+  color: #dce2ee;
+}
+
+.character-pill-curse {
+  background-color: rgb(62 34 69 / 0.45);
+  border-color: rgb(171 104 186 / 0.5);
+  color: #e4bff0;
+}
+
+@keyframes card-reveal {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.animate-card-reveal {
+  animation: card-reveal 420ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-card-reveal {
+    animation: none;
+  }
+}
