@@ -5,6 +5,7 @@
   "scripts": {
     "ng": "ng",
     "start": "ng serve",
+    "prestart": "npm run sync-cards",
     "build": "ng build",
     "watch": "ng build --watch --configuration development",
     "test": "ng test",

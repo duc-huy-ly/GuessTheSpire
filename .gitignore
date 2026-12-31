@@ -45,3 +45,7 @@ Thumbs.db
 
 # Environment files
 .env
+
+# Public assets
+/public/assets/cards/portrait/
+/public/assets/cards/full/

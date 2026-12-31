@@ -1,7 +1,7 @@
 import endpoints from './endpoints.config.ts';
 import type { Card, CardColor, CardType, CardRarity } from '../src/app/data/card.model.ts';
 import { mkdir, writeFile } from 'node:fs/promises';
-
+import { existsSync } from 'node:fs';
 
 interface RawApiCard {
   id: string;
@@ -46,16 +46,16 @@ function getCardsFromColor(cards: RawApiCard[], color: string): RawApiCard[] {
   return cards.filter(c => c.color === color);
 }
 
-const cards = await syncCards();
-cards.filter((c) => !c.image_url).forEach(c => console.log('Missing image for card:', c.id));
-const setofCards = [...new Set(cards.map(c => c.type_key))];
-const colors = [...new Set(cards.map(c => c.color))];
-console.log('Deck size:', cards.length);
+const rawCardsList : RawApiCard[] = await syncCards();
+rawCardsList.filter((c) => !c.image_url).forEach(c => console.log('Missing image for card:', c.id));
+const setofCards = [...new Set(rawCardsList.map(c => c.type_key))];
+const colors = [...new Set(rawCardsList.map(c => c.color))];
+console.log('Deck size:', rawCardsList.length);
 console.log('Colors:', colors);
 console.log('Types:  ', setofCards)
-console.log('Rarities:', [...new Set(cards.map(c => c.rarity_key))]);
+console.log('Rarities:', [...new Set(rawCardsList.map(c => c.rarity_key))]);
 
-const playableCards = getPlayableCards(cards);
+const playableCards = getPlayableCards(rawCardsList);
 const silentCards = getCardsFromColor(playableCards, 'silent');
 const ironcladCards = getCardsFromColor(playableCards, 'ironclad');
 const defectCards = getCardsFromColor(playableCards, 'defect');
@@ -106,7 +106,70 @@ export function toCard(raw: RawApiCard): Card | null {
 const exampleCard = toCard(playableCards[0]);
 console.log('Example card:', exampleCard);
 
-const normalizedCards = cards.map(toCard).filter((card) => card !== null);
+const syncedEntries = rawCardsList
+  .map((raw) => {
+    const card = toCard(raw);
+    if (!card || !raw.image_url || !raw.image_url_card) {
+      return null;
+    }
+    return {
+      card,
+      portraitUrl: raw.image_url,
+      fullCardUrl: raw.image_url_card,
+    };
+  })
+  .filter((entry) => entry !== null);
+
+const normalizedCards = syncedEntries.map((entry) => entry.card);
 console.log('Normalized cards:', normalizedCards.length);
 await mkdir('public/data', { recursive: true });
 await writeFile('public/data/cards.json', JSON.stringify(normalizedCards, null, 2));
+
+function resolveAssetUrl(assetUrl: string): string {
+  return new URL(assetUrl, endpoints.spireCodexBaseApi).toString();
+}
+
+async function downloadImage(url: string, destPath: string): Promise<'downloaded' | 'skipped'> {
+  if (existsSync(destPath)) {
+    return 'skipped';
+  }
+  const response = await fetch(url);
+  if (!response.ok) {
+    throw new Error(`Failed to download image (${response.status} ${response.statusText}) from ${url}`);
+  }
+  const buffer = await response.arrayBuffer();
+  await writeFile(destPath, Buffer.from(buffer));
+  return 'downloaded';
+}
+
+const limitArg = process.argv.find((arg) => arg.startsWith('--limit='));
+const limitValue = limitArg ? Number.parseInt(limitArg.slice('--limit='.length), 10) : NaN;
+const entriesToDownload =
+  Number.isInteger(limitValue) && limitValue > 0 ? syncedEntries.slice(0, limitValue) : syncedEntries;
+
+await mkdir('public/assets/cards/portrait', { recursive: true });
+await mkdir('public/assets/cards/full', { recursive: true });
+
+const BATCH_SIZE = 6;
+let downloaded = 0;
+let skipped = 0;
+
+for (let i = 0; i < entriesToDownload.length; i += BATCH_SIZE) {
+  const batch = entriesToDownload.slice(i, i + BATCH_SIZE);
+  const results = await Promise.all(
+    batch.flatMap((entry) => [
+      downloadImage(resolveAssetUrl(entry.portraitUrl), `public/${entry.card.imagePath}`),
+      downloadImage(resolveAssetUrl(entry.fullCardUrl), `public/${entry.card.cardImagePath}`),
+    ])
+  );
+  for (const result of results) {
+    if (result === 'downloaded') {
+      downloaded++;
+    } else {
+      skipped++;
+    }
+  }
+}
+
+console.log(`Images synced — downloaded: ${downloaded}, skipped: ${skipped} (for ${entriesToDownload.length} cards)`);
+
