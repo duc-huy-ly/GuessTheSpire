@@ -1,6 +1,6 @@
 
-export type CardRarity = 'Basic' | 'Common' | 'Uncommon' | 'Rare';
-export type CardType = 'Attack' | 'Skill' | 'Power' | 'Status' | 'Curse';
+export type CardRarity = 'basic' | 'common' | 'uncommon' | 'rare' | 'ancient' | 'status' | 'quest' | 'curse';
+export type CardType = 'attack' | 'skill' | 'power' | 'status' | 'curse';
 export type CardColor = 'ironclad' | 'silent' | 'defect' | 'necrobinder' | 'regent' | 'colorless' | 'none';
 
 export interface Card {
